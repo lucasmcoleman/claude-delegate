@@ -22,6 +22,8 @@ import asyncio
 import json
 import logging
 import os
+import shutil
+import sys
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -31,10 +33,14 @@ import aiosqlite
 from fastmcp import FastMCP
 from fastmcp.server.auth.providers.jwt import StaticTokenVerifier
 
-CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "/home/lucas/.local/bin/claude")
+CLAUDE_BIN = os.environ.get("CLAUDE_BIN") or shutil.which("claude")
+if not CLAUDE_BIN:
+    sys.exit(
+        "claude CLI not found on PATH. Install it or set CLAUDE_BIN to its full path."
+    )
 DEFAULT_CWD = os.environ.get("DELEGATE_DEFAULT_CWD", str(Path.home()))
 MAX_TIMEOUT = int(os.environ.get("DELEGATE_MAX_TIMEOUT", "1800"))
-BIND_HOST = os.environ.get("DELEGATE_HOST", "0.0.0.0")
+BIND_HOST = os.environ.get("DELEGATE_HOST", "127.0.0.1")
 BIND_PORT = int(os.environ.get("DELEGATE_PORT", "4115"))
 DB_PATH = os.environ.get("DELEGATE_DB", "tasks.db")
 TOKEN = os.environ["DELEGATE_TOKEN"]
