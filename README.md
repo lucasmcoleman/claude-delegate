@@ -2,7 +2,7 @@
 
 A tiny MCP server that lets one [Claude Code](https://github.com/anthropics/claude-code) instance hand a task off to another Claude Code on a different machine — and get a real answer back, synchronously, in a single tool call.
 
-Run it on machine B. Configure machine A's Claude Code to point at it. Now A's Claude has a `delegate` tool: it sends a prompt, B's Claude runs headless, the result comes back. No polling. No message-passing daemon. No always-on bridge.
+Run it on machine B. Configure machine A's Claude Code to point at it. Now A's Claude has a `delegate` tool: it sends a prompt, B's Claude runs headless, the result comes back. The synchronous `delegate` call needs no client polling; asynchronous `submit` jobs use `poll`. No message-passing daemon or always-on bridge.
 
 ## Why this exists
 
@@ -85,12 +85,12 @@ sqlite3 tasks.db 'SELECT conversation_id, session_id, cwd, turns, datetime(last_
 ## Quickstart
 
 ```bash
-git clone https://github.com/<you>/claude-delegate.git /opt/claude-delegate
+git clone https://github.com/lucasmcoleman/claude-delegate.git /opt/claude-delegate
 cd /opt/claude-delegate
 
-# 1. venv + deps
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements.txt
+# 1. venv + deps (Python 3.10+)
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 
 # 2. generate a token and write .env
 cp .env.example .env
